@@ -1,44 +1,47 @@
-# ecotour-insight.
 EcoTour Insight
-
-Data Warehouse Analisis Wisata Alam dan Kualitas Udara di Jawa Barat
 
 1. Deskripsi Proyek
 
-EcoTour Insight merupakan proyek Data Warehouse yang berfokus pada pengumpulan dan analisis informasi destinasi wisata alam serta kualitas udara di wilayah Jawa Barat.
+EcoTour Insight merupakan proyek Data Warehouse sederhana yang mengintegrasikan data destinasi wisata alam dan kualitas udara untuk mendukung analisis potensi wisata berbasis lingkungan.
 
-Proyek ini memanfaatkan sumber data eksternal untuk menghasilkan dataset yang dapat digunakan dalam analisis lingkungan dan pariwisata.
+2. Sumber Data
 
-2. Tujuan
+- OpenStreetMap (Overpass API): Mengambil informasi destinasi wisata alam.
+- Open-Meteo Air Quality API: Mengambil informasi kualitas udara seperti PM2.5 dan PM10.
 
-- Mengumpulkan informasi destinasi wisata alam.
-- Mengidentifikasi kondisi kualitas udara di sekitar lokasi wisata.
-- Mengintegrasikan data wisata dengan data kualitas udara.
-- Menyediakan dataset untuk kebutuhan analisis.
+3. Proses Pengolahan Data
 
-3. Sumber Data
+1. Mengambil data destinasi wisata alam.
+2. Mengambil data kualitas udara.
+3. Menggabungkan data wisata dan kualitas udara berdasarkan koordinat.
+4. Melakukan analisis rata-rata kualitas udara berdasarkan kabupaten.
+5. Menyimpan hasil pengolahan dalam format CSV.
 
-- OpenStreetMap melalui Overpass API: informasi lokasi dan kategori wisata alam.
-- Open-Meteo Air Quality API: informasi kualitas udara berdasarkan koordinat geografis.
+4. Struktur Data Warehouse
 
-4. Teknologi
+- "wisata_alam.csv"
+- "kualitas_udara.csv"
+- "fact_kualitas_udara.csv"
+- "ringkasan_kualitas_udara.csv"
+
+5. Teknologi yang Digunakan
 
 - Python
+- Requests
 - GitHub
 - GitHub Actions
-- CSV dan JSON
-- REST API
-
-5. Rancangan Data Warehouse
-
-- Dim_Wisata
-- Dim_Waktu
-- Fact_Kualitas_Udara
+- GitHub Pages
+- HTML, CSS, JavaScript
+- Chart.js
 
 6. Otomatisasi
 
-Pengambilan, pengolahan, dan penyimpanan data direncanakan berjalan secara otomatis menggunakan Python dan GitHub Actions.
+Pengambilan dan pengolahan data dijalankan secara otomatis menggunakan GitHub Actions sesuai jadwal workflow.
 
-7. Wilayah Penelitian
+7. Dashboard
 
-Jawa Barat, Indonesia.
+Dashboard digunakan untuk menampilkan ringkasan data wisata alam dan kualitas udara dalam bentuk grafik dan tabel.
+
+8. Tujuan
+
+Memberikan gambaran hubungan informasi destinasi wisata alam dengan kondisi kualitas udara sebagai bahan analisis dan pendukung pengambilan keputusan.
