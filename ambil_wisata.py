@@ -19,17 +19,36 @@ area["name"="Jawa Barat"]["admin_level"="4"]
 out center tags;
 """
 
+
 def ambil_data():
     print("Mengambil data wisata alam...")
+
+    headers = {
+        "User-Agent": "EcoTourInsight/1.0 (Academic Project)",
+        "Accept": "application/json"
+    }
 
     response = requests.post(
         URL,
         data={"data": QUERY},
+        headers=headers,
         timeout=200
     )
+
+    print("Status API:", response.status_code)
+
+    if not response.ok:
+        print("Pesan server:", response.text[:1000])
+
     response.raise_for_status()
 
-    return response.json()["elements"]
+    hasil = response.json()
+    elements = hasil.get("elements", [])
+
+    print("Jumlah data ditemukan:", len(elements))
+
+    return elements
+
 
 
 def simpan_csv(elements):
