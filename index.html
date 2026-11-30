@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTour Insight</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f2;
+  color: #20352b;
+}
+
+header {
+  background: #174d35;
+  color: white;
+  padding: 25px 18px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+}
+
+header p {
+  margin: 0;
+  color: #d5e8dc;
+  font-size: 13px;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 18px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+}
+
+.card, .panel {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 8px #00000008;
+}
+
+.card small {
+  color: #647568;
+}
+
+.card h2 {
+  margin: 10px 0 0;
+  color: #17633e;
+  font-size: 25px;
+}
+
+.panel {
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+.panel h3 {
+  margin-top: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 420px;
+}
+
+th, td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #e5ece6;
+  text-align: left;
+}
+
+th {
+  color: #17633e;
+  background: #f1f7f2;
+}
+
+.status {
+  color: #647568;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #647568;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>EcoTour Insight</h1>
+  <p>Data Warehouse Wisata Alam dan Kualitas Udara Jawa Barat</p>
+</header>
+
+<main>
+
+  <h2>Dashboard Overview</h2>
+  <p class="status" id="status">Memuat dataset...</p>
+
+  <section class="cards">
+    <div class="card">
+      <small>Total Destinasi</small>
+      <h2 id="total">-</h2>
+    </div>
+
+    <div class="card">
+      <small>Rata-rata PM2.5</small>
+      <h2 id="pm25">-</h2>
+    </div>
+
+    <div class="card">
+      <small>Rata-rata PM10</small>
+      <h2 id="pm10">-</h2>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Rata-rata Kualitas Udara per Kabupaten</h3>
+    <canvas id="grafik"></canvas>
+  </section>
+
+  <section class="panel">
+    <h3>Ringkasan Data Kabupaten</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Kabupaten</th>
+          <th>Destinasi</th>
+          <th>PM2.5</th>
+          <th>PM10</th>
+        </tr>
+      </thead>
+      <tbody id="tabel">
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  EcoTour Insight | Data Warehouse Project
+  <br>Data: OpenStreetMap & Open-Meteo
+</footer>
+
+<script>
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let value = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') {
+        value += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (c === "," && !quoted) {
+      row.push(value);
+      value = "";
+    } else if ((c === "\n" || c === "\r") && !quoted) {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(value);
+      if (row.some(x => x !== "")) rows.push(row);
+      row = [];
+      value = "";
+    } else {
+      value += c;
+    }
+  }
+
+  if (value || row.length) {
+    row.push(value);
+    rows.push(row);
+  }
+
+  const headers = rows.shift().map(x => x.trim());
+
+  return rows.map(r => {
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
+    return obj;
+  });
+}
+
+async function mulaiDashboard() {
+  try {
+    const response = await fetch(
+      "data/ringkasan_kualitas_udara.csv"
+    );
+
+    if (!response.ok) {
+      throw new Error("File ringkasan tidak ditemukan");
+    }
+
+    const text = await response.text();
+    const data = parseCSV(text);
+
+    const valid = data.filter(x =>
+      x.kabupaten &&
+      x.jumlah_destinasi !== undefined
+    );
+
+    const pm25 = valid
+      .map(x => Number(x.rata_rata_pm2_5))
+      .filter(Number.isFinite);
+
+    const pm10 = valid
+      .map(x => Number(x.rata_rata_pm10))
+      .filter(Number.isFinite);
+
+    const total = valid.reduce(
+      (sum, x) => sum + (Number(x.jumlah_destinasi) || 0),
+      0
+    );
+
+    const rata = arr => arr.length
+      ? (arr.reduce((a,b) => a+b, 0) / arr.length).toFixed(2)
+      : "-";
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("pm25").textContent = rata(pm25);
+    document.getElementById("pm10").textContent = rata(pm10);
+
+    document.getElementById("status").textContent =
+      "Dataset berhasil dimuat dari GitHub.";
+
+    document.getElementById("tabel").innerHTML =
+      valid.map(x => `
+        <tr>
+          <td>${x.kabupaten}</td>
+          <td>${x.jumlah_destinasi}</td>
+          <td>${x.rata_rata_pm2_5 || "-"}</td>
+          <td>${x.rata_rata_pm10 || "-"}</td>
+        </tr>
+      `).join("");
+
+    new Chart(document.getElementById("grafik"), {
+      type: "bar",
+      data: {
+        labels: valid.map(x => x.kabupaten),
+        datasets: [{
+          label: "PM2.5",
+          data: valid.map(x => Number(x.rata_rata_pm2_5)),
+          backgroundColor: "#2d9b64"
+        }, {
+          label: "PM10",
+          data: valid.map(x => Number(x.rata_rata_pm10)),
+          backgroundColor: "#e5a64b"
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Gagal memuat data: " + error.message;
+  }
+}
+
+mulaiDashboard();
+</script>
+
+</body>
+</html>
