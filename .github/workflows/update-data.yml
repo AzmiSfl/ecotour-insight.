@@ -36,6 +36,9 @@ jobs:
       - name: Menggabungkan data
         run: python gabungkan_data.py
 
+      - name: Menganalisis data
+        run: python analisis_data.py
+
       - name: Menyimpan dataset ke GitHub
         run: |
           git config user.name "github-actions[bot]"
