@@ -1,0 +1,49 @@
+
+name: EcoTour Insight - Update Data
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "0 1 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mengambil repository
+        uses: actions/checkout@v4
+
+      - name: Menyiapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Menginstal library
+        run: |
+          python -m pip install -r requirements.txt
+
+      - name: Mengambil data wisata
+        run: python ambil_wisata.py
+
+      - name: Mengambil data kualitas udara
+        run: python ambil_udara.py
+
+      - name: Menggabungkan data
+        run: python gabungkan_data.py
+
+      - name: Menyimpan dataset ke GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update dataset EcoTour Insight"
+            git push
+          else
+            echo "Tidak ada perubahan dataset."
+          fi
