@@ -1,12 +1,13 @@
 ﻿wisata_id,nama_wisata,kategori,kabupaten,latitude,longitude,waktu,pm2_5,pm10,tanggal_pengambilan
-node_321967639,Mekarsari Amazing Tourism Park,attraction,Tidak diketahui,-6.4116044,106.9879952,2026-12-11T23:00,54.9,55.1,2026-12-11
-node_535296011,Lebakjero,attraction,Tidak diketahui,-7.053697,107.8939262,2026-12-11T23:00,117.6,118.3,2026-12-11
-node_546560517,Gunung Kendang,peak,Tidak diketahui,-7.2452629,107.7085691,2026-12-11T23:00,58.7,58.9,2026-12-11
-node_822673752,Rawa Denok,camp_site,Tidak diketahui,-6.7570346,106.9868761,2026-12-11T23:00,20.9,20.9,2026-12-11
-node_822673993,Puncaweuleuh,camp_site,Tidak diketahui,-6.7732692,106.9763428,2026-12-11T23:00,20.9,20.9,2026-12-11
-node_822674208,Tarengtong,camp_site,Tidak diketahui,-6.7437547,106.99934,2026-12-11T23:00,20.9,20.9,2026-12-11
-node_822674410,Batu Kukus,camp_site,Tidak diketahui,-6.7612948,106.9855205,2026-12-11T23:00,20.9,20.9,2026-12-11
-node_822674484,Kandang Badak,camp_site,Tidak diketahui,-6.7770212,106.9750216,2026-12-11T23:00,20.9,20.9,2026-12-11
-node_822674602,Telaga Biru,camp_site,Tidak diketahui,-6.7483701,106.9940966,2026-12-11T23:00,20.9,20.9,2026-12-11
-node_1070155106,Pasir Picung,peak,Tidak diketahui,-6.9927,108.7492,2026-12-11T23:00,50.5,52.3,2026-12-11
-node_1070155131,Pasir Masigit,peak,Tidak diketahui,-6.976944,107.026944,2026-12-11T23:00,16.6,16.6,2026-12-11
+node_321967639,Mekarsari Amazing Tourism Park,attraction,Tidak diketahui,-6.4116044,106.9879952,2026-12-13T21:00,82.2,82.2,2026-12-13
+node_535296011,Lebakjero,attraction,Tidak diketahui,-7.053697,107.8939262,2026-12-13T21:00,36.4,36.7,2026-12-13
+node_546560517,Gunung Kendang,peak,Tidak diketahui,-7.2452629,107.7085691,2026-12-13T21:00,13.0,13.0,2026-12-13
+node_822673752,Rawa Denok,camp_site,Tidak diketahui,-6.7570346,106.9868761,2026-12-13T21:00,29.7,29.8,2026-12-13
+node_822673993,Puncaweuleuh,camp_site,Tidak diketahui,-6.7732692,106.9763428,2026-12-13T21:00,29.7,29.8,2026-12-13
+node_822674208,Tarengtong,camp_site,Tidak diketahui,-6.7437547,106.99934,2026-12-13T21:00,29.7,29.8,2026-12-13
+node_822674410,Batu Kukus,camp_site,Tidak diketahui,-6.7612948,106.9855205,2026-12-13T21:00,29.7,29.8,2026-12-13
+node_825442460,Gunung Handeuleum,peak,Tidak diketahui,-6.9327065,106.5375371,2026-12-13T21:00,23.2,23.5,2026-12-13
+node_854210409,Eka Lokasari,attraction,Tidak diketahui,-6.6218886,106.8174702,2026-12-13T21:00,29.7,29.8,2026-12-13
+node_1070155052,Gunung Munara,peak,Tidak diketahui,-6.453056,106.627778,2026-12-13T21:00,82.2,82.2,2026-12-13
+node_1070155106,Pasir Picung,peak,Tidak diketahui,-6.9927,108.7492,2026-12-13T21:00,40.4,40.6,2026-12-13
+node_1070155131,Pasir Masigit,peak,Tidak diketahui,-6.976944,107.026944,2026-12-13T21:00,52.0,52.2,2026-12-13
